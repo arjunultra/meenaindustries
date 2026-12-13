@@ -18,8 +18,8 @@ export const PRODUCTS = [
     category: "cement-paint",
     name: "Super Suncem Waterproof Cement Paint",
     blurb:
-      "Our original 1977 launch — a tough, waterproof cement-based paint for exteriors, in standard and special shades (Sun Green, Yellow Green, Brick Red).",
-    packs: ["1 kg", "5 kg", "20 kg"],
+      "Our original 1977 launch — a tough, waterproof cement-based paint for exteriors, in standard and special shades (Ivory, Brick Red).",
+    packs: ["1 kg", "20 kg"],
     coverage: { rate: 70, unit: "kg" },
   },
   {
