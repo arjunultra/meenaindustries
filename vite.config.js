@@ -2,6 +2,6 @@ import { defineConfig } from "vite";
 import tailwindcss from "@tailwindcss/vite";
 
 export default defineConfig({
-  base: "/meenaindustries/",
   plugins: [tailwindcss()],
+  base: "/meenaindustries/", // change to '/' if you're using a custom domain
 });
