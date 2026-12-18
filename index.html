@@ -75,7 +75,7 @@
       }
     </script>
   </head>
-  <body class="bg-page text-ink font-body">
+  <body class="overflow-x-clip bg-page font-body text-heading">
     <!-- Lets keyboard users jump past the nav -->
     <a href="#main" class="sr-only focus:not-sr-only">Skip to content</a>
     <header class="sticky top-0 z-50 bg-ink/95 backdrop-blur shadow-md">
@@ -86,12 +86,19 @@
         <!-- Logo (left side) -->
         <a
           href="#home"
-          class="flex items-center gap-3 font-display text-lg sm:text-xl font-bold text-cream shrink-0"
+          class="flex min-w-0 items-center gap-2 font-display text-base font-bold text-cream sm:gap-3 sm:text-xl"
         >
-          <div class="bg-cream/95 px-2.5 py-1 rounded-lg shadow-sm shrink-0">
+          <div class="shrink-0 rounded-lg bg-cream/95 px-2 py-1 shadow-sm sm:px-2.5">
             <img
-              class="h-9 sm:h-11 w-auto object-fill"
-              src="Assets/logo.png"
+              class="h-8 w-auto object-fill sm:h-11"
+              width="44"
+              height="44"
+              src="/src/assets/images/logo-96.webp"
+              srcset="
+                /src/assets/images/logo-96.webp   96w,
+                /src/assets/images/logo-192.webp 192w
+              "
+              sizes="44px"
               alt="Meena Industries logo"
             />
           </div>
@@ -101,9 +108,9 @@
         </a>
 
         <!-- Right side: links + theme toggle + hamburger -->
-        <div class="flex items-center gap-2 md:gap-8">
+        <div class="flex shrink-0 items-center gap-1 md:gap-4 lg:gap-8">
           <!-- Desktop links -->
-          <ul class="hidden gap-8 md:flex">
+          <ul class="hidden gap-4 md:flex lg:gap-8">
             <li><a href="#home" class="nav-link">Home</a></li>
             <li><a href="#about" class="nav-link">About</a></li>
             <li><a href="#products" class="nav-link">Products</a></li>
@@ -248,15 +255,15 @@
               class="hero-trust mt-10 flex flex-wrap gap-x-6 gap-y-2 text-sm font-medium text-heading"
             >
               <li class="hero-reveal flex items-center gap-2">
-                <span aria-hidden="true" class="text-teal">✓</span>
+                <span aria-hidden="true" class="text-accent-2">✓</span>
                 Trusted quality
               </li>
               <li class="hero-reveal flex items-center gap-2">
-                <span aria-hidden="true" class="text-teal">✓</span>
+                <span aria-hidden="true" class="text-accent-2">✓</span>
                 Interior &amp; exterior
               </li>
               <li class="hero-reveal flex items-center gap-2">
-                <span aria-hidden="true" class="text-teal">✓</span>
+                <span aria-hidden="true" class="text-accent-2">✓</span>
                 Wide dealer network
               </li>
             </ul>
@@ -497,11 +504,20 @@
               <div
                 role="img"
                 aria-label="Meena Industries manufacturing unit in Sivakasi (photo coming soon)"
-                class="grid aspect-[4/3] w-full place-items-center rounded-3xl border-2 border-dashed border-ink/20 bg-card text-body"
+                class="grid aspect-[4/3] w-full place-items-center rounded-3xl border-2 border-dashed border-line bg-card text-body"
               >
                 <img
-                  src="./Assets/Meenaind_nameboard.jpeg"
-                  alt="meenaindustriesboard"
+                  src="/src/assets/images/nameboard-1200.webp"
+                  srcset="
+                    /src/assets/images/nameboard-640.webp   640w,
+                    /src/assets/images/nameboard-1200.webp 1200w
+                  "
+                  sizes="(min-width: 768px) 600px, calc(100vw - 2rem)"
+                  width="1200"
+                  height="480"
+                  loading="lazy"
+                  decoding="async"
+                  alt="Meena Industries name board: manufacturers of premium decorative paints and wall care solutions, Sivakasi"
                 />
               </div>
               <p
@@ -528,7 +544,7 @@
                 Years of manufacturing
               </dt>
               <dd
-                class="order-1 font-display text-4xl font-bold text-ink md:text-5xl"
+                class="order-1 font-display text-4xl font-bold text-heading md:text-5xl"
               >
                 <span data-count="50" aria-hidden="true">50</span>
                 <span class="sr-only">50</span>
@@ -539,27 +555,27 @@
                 Dealers
               </dt>
               <dd
-                class="order-1 font-display text-4xl font-bold text-ink md:text-5xl"
+                class="order-1 font-display text-4xl font-bold text-heading md:text-5xl"
               >
                 <span data-count="50" aria-hidden="true">50</span>
-                <span aria-hidden="true" class="text-saffron">+</span>
+                <span aria-hidden="true" class="text-accent">+</span>
                 <span class="sr-only">More than 50</span>
               </dd>
             </div>
             <div class="stat flex flex-col rounded-2xl bg-card p-6 text-center">
               <dt class="order-2 mt-1 text-sm font-medium text-body">Shades</dt>
               <dd
-                class="order-1 font-display text-4xl font-bold text-ink md:text-5xl"
+                class="order-1 font-display text-4xl font-bold text-heading md:text-5xl"
               >
                 <span data-count="50" aria-hidden="true">50</span>
-                <span aria-hidden="true" class="text-saffron">+</span>
+                <span aria-hidden="true" class="text-accent">+</span>
                 <span class="sr-only">More than 50</span>
               </dd>
             </div>
             <div class="stat flex flex-col rounded-2xl bg-card p-6 text-center">
               <dt class="order-2 mt-1 text-sm font-medium text-body">Brands</dt>
               <dd
-                class="order-1 font-display text-4xl font-bold text-ink md:text-5xl"
+                class="order-1 font-display text-4xl font-bold text-heading md:text-5xl"
               >
                 <span data-count="5" aria-hidden="true">5</span>
                 <span class="sr-only">5</span>
@@ -579,7 +595,7 @@
             >
               <p
                 aria-hidden="true"
-                class="font-display text-sm font-bold text-terracotta"
+                class="font-display text-sm font-bold text-accent"
               >
                 01
               </p>
@@ -596,7 +612,7 @@
             >
               <p
                 aria-hidden="true"
-                class="font-display text-sm font-bold text-terracotta"
+                class="font-display text-sm font-bold text-accent"
               >
                 02
               </p>
@@ -613,7 +629,7 @@
             >
               <p
                 aria-hidden="true"
-                class="font-display text-sm font-bold text-terracotta"
+                class="font-display text-sm font-bold text-accent"
               >
                 03
               </p>
@@ -630,7 +646,7 @@
             >
               <p
                 aria-hidden="true"
-                class="font-display text-sm font-bold text-terracotta"
+                class="font-display text-sm font-bold text-accent"
               >
                 04
               </p>
@@ -645,7 +661,7 @@
           </ul>
 
           <div
-            class="mt-24 grid gap-10 lg:grid-cols-[3fr_2fr] lg:items-start lg:gap-12"
+            class="mt-24 grid grid-cols-1 gap-10 lg:grid-cols-[3fr_2fr] lg:items-start lg:gap-12"
           >
             <!-- LEFT: your existing timeline, completely unchanged -->
             <div>
@@ -743,18 +759,28 @@
             <div
               role="img"
               aria-label="Photo of Meena Industries through the years (coming soon)"
-              class="about-reveal flex aspect-[4/3] w-full items-center justify-center rounded-3xl border-2 border-dashed border-line bg-card text-body lg:sticky lg:top-24 lg:aspect-auto lg:h-full lg:min-h-[28rem]"
+              class="about-reveal flex aspect-[4/3] w-full min-w-0 items-center justify-center overflow-hidden rounded-3xl border-2 border-dashed border-line bg-card text-body lg:sticky lg:top-24 lg:aspect-auto lg:h-full lg:min-h-[28rem]"
             >
               <img
-                src="./Assets/flora-product-herotrans.png"
-                alt="meenaindustriesboard"
+                src="/src/assets/images/flora-pack-960.webp"
+                srcset="
+                  /src/assets/images/flora-pack-640.webp 640w,
+                  /src/assets/images/flora-pack-960.webp 960w
+                "
+                sizes="(min-width: 1024px) 480px, calc(100vw - 2rem)"
+                alt="Sudarshan Flora Exterior Emulsion paint pail with a swirl of paint behind it"
+                width="960"
+                height="960"
+                decoding="async"
+                loading="lazy"
+                class="h-full w-full object-contain p-4"
               />
             </div>
           </div>
 
           <!-- Registrations -->
           <p
-            class="about-reveal mt-20 flex flex-wrap gap-x-6 gap-y-2 border-t border-ink/10 pt-8 text-sm font-medium text-body"
+            class="about-reveal mt-20 flex flex-wrap gap-x-6 gap-y-2 border-t border-line pt-8 text-sm font-medium text-body"
           >
             <span>MSME registered</span>
             <span aria-hidden="true">·</span>
@@ -807,14 +833,14 @@
           >
             <div>
               <p
-                class="text-sm font-semibold uppercase tracking-widest text-white/80"
+                class="text-sm font-semibold uppercase tracking-widest text-white"
               >
                 Our Own Brand
               </p>
               <h3 class="mt-1 font-display text-2xl font-bold">
                 Sudarshan — Wall Putty &amp; Universal Primer
               </h3>
-              <p class="mt-2 max-w-xl text-white/90">
+              <p class="mt-2 max-w-xl text-white">
                 One primer for indoor and outdoor walls, paired with our acrylic
                 and powder wall putties — built as a complete finishing system.
               </p>
@@ -1263,7 +1289,7 @@
       </section>
     </main>
 
-    <footer>
+    <footer class="bg-surface px-4 py-6 text-center text-sm text-body">
       <p>&copy; 2026 Meena Industries. All rights reserved.</p>
     </footer>
 
