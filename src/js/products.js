@@ -1,12 +1,22 @@
-import { PRODUCTS, CATEGORIES, BRAND_COLOUR } from "../data/products.js";
+import { PRODUCTS, CATEGORIES } from "../data/products.js";
+import { buildWhatsAppLink } from "./whatsapp.js";
+import { initProductModal } from "./product-modal.js";
 
-const WHATSAPP_NUMBER = "919843052486"; // country code + number, digits only
+// Full class names so Tailwind can detect them (it can't see dynamic `border-${x}`)
+const BRAND_BORDER = {
+  Suncem: "border-terracotta",
+  Suncoat: "border-saffron",
+  Sudarshan: "border-teal",
+  Fivestar: "border-accent",
+  Bluehill: "border-accent-2",
+};
 
 export function initProducts() {
   const filterBar = document.querySelector("#product-filters");
   const grid = document.querySelector("#product-grid");
   const empty = document.querySelector("#product-empty");
 
+  const openProduct = initProductModal();
   let activeCategory = "all";
 
   // ---------- Build filter pills ----------
@@ -44,25 +54,52 @@ export function initProducts() {
   }
 
   function buildCard(product) {
-    const accent = BRAND_COLOUR[product.brand] ?? "accent";
-
     const article = document.createElement("article");
-    article.className = `product-card rounded-2xl border-t-4 bg-card p-6 shadow-sm border-${accent}`;
+    article.className = `product-card group relative flex flex-col overflow-hidden rounded-2xl border-t-4 bg-card shadow-sm transition-shadow hover:shadow-lg ${BRAND_BORDER[product.brand] ?? "border-accent"}`;
+
+    // Image
+    const media = document.createElement("div");
+    media.className = "bg-page";
+    const img = document.createElement("img");
+    img.src = product.image;
+    img.alt = product.hasPhoto
+      ? `${product.name} pack`
+      : `${product.name}: product photo coming soon`;
+    img.width = 600;
+    img.height = 600;
+    img.loading = "lazy";
+    img.decoding = "async";
+    img.className =
+      "aspect-[4/3] w-full object-contain p-4 transition-transform duration-300 group-hover:scale-105";
+    media.append(img);
+    article.append(media);
+
+    const body = document.createElement("div");
+    body.className = "flex flex-1 flex-col p-6";
 
     const tag = document.createElement("p");
-    tag.className = `text-xs font-bold uppercase tracking-wide text-${accent}`;
+    tag.className = "text-xs font-bold uppercase tracking-wide text-accent";
     tag.textContent = product.brand;
-    article.append(tag);
+    body.append(tag);
 
+    // The button inside the heading is stretched over the whole card (::after),
+    // so the full card is clickable but keyboard/screen-reader users get one control.
     const title = document.createElement("h3");
     title.className = "mt-2 font-display text-lg font-semibold text-heading";
-    title.textContent = product.name;
-    article.append(title);
+    const open = document.createElement("button");
+    open.type = "button";
+    open.className =
+      "text-left after:absolute after:inset-0 after:z-0 after:content-[''] focus-visible:outline-none group-has-[button:focus-visible]:outline-3 group-has-[button:focus-visible]:outline-offset-2 group-has-[button:focus-visible]:outline-heading";
+    open.textContent = product.name;
+    open.setAttribute("aria-haspopup", "dialog");
+    open.addEventListener("click", () => openProduct(product, article));
+    title.append(open);
+    body.append(title);
 
     const blurb = document.createElement("p");
-    blurb.className = "mt-2 text-sm text-body";
+    blurb.className = "mt-2 line-clamp-3 text-sm text-body";
     blurb.textContent = product.blurb;
-    article.append(blurb);
+    body.append(blurb);
 
     const packList = document.createElement("ul");
     packList.setAttribute("aria-label", "Available pack sizes");
@@ -74,22 +111,29 @@ export function initProducts() {
       li.textContent = pack;
       packList.append(li);
     });
-    article.append(packList);
+    body.append(packList);
 
+    const hint = document.createElement("p");
+    hint.className =
+      "mt-4 text-sm font-semibold text-accent transition-transform group-hover:translate-x-1";
+    hint.setAttribute("aria-hidden", "true");
+    hint.textContent = "View details →";
+    body.append(hint);
+
+    // Sits above the stretched button so it stays independently clickable
     const link = document.createElement("a");
-    link.className = "btn-whatsapp mt-5";
+    link.className = "btn-whatsapp relative z-10";
     link.href = buildWhatsAppLink(product.name);
     link.target = "_blank";
     link.rel = "noopener";
     link.textContent = "Ask Price on WhatsApp";
-    article.append(link);
+    const linkWrap = document.createElement("div");
+    linkWrap.className = "mt-auto pt-5";
+    linkWrap.append(link);
+    body.append(linkWrap);
 
+    article.append(body);
     return article;
-  }
-
-  function buildWhatsAppLink(productName) {
-    const message = `Hi, I'd like to know the price and availability of ${productName}.`;
-    return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
   }
 
   renderGrid();
