@@ -19,7 +19,7 @@ const BASE_PRODUCTS = [
     name: "Super Suncem Waterproof Cement Paint",
     blurb:
       "Our original 1977 launch — a tough, waterproof cement-based paint for exteriors, in standard and special shades (Ivory, Brick Red).",
-    packs: ["1 kg", "20 kg"],
+    packs: ["1 kg pouch", "5 kg", "25 kg"],
     coverage: { rate: 70, unit: "kg" },
   },
   {
@@ -29,7 +29,7 @@ const BASE_PRODUCTS = [
     name: "Suncoat Synthetic Distemper",
     blurb:
       "An economical, smooth-finish distemper for interior walls, available in regular, dark and special colour ranges.",
-    packs: ["1 kg", "2 kg", "5 kg", "10 kg", "20 kg"],
+    packs: ["1 kg Pouch", "1 kg", "2 kg", "5 kg", "10 kg", "20 kg"],
     coverage: { rate: 120, unit: "kg" },
   },
   {
@@ -38,9 +38,9 @@ const BASE_PRODUCTS = [
     category: "emulsion",
     name: "Suncoat Matt",
     blurb:
-      "A smooth matt-finish interior emulsion in light and dark shades — offwhite, ivory, wedgewood, marble grey, bone white, peach and light biscuit.",
-    packs: ["1 kg", "4 kg", "10 kg", "20 kg"],
-    coverage: { rate: 100, unit: "kg" },
+      "A sand-textured matt-finish exterior emulsion in dark shades — Teracotta,Dark Blue,Signal Red,Mughal Green suitable for Borders and Exterior Walls.",
+    packs: ["0.5 L", "1 L"],
+    coverage: { rate: 100, unit: "L" },
   },
   {
     id: "suncoat-exterior-emulsion",
