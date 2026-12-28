@@ -3,20 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <script>
-      (function () {
-        var root = document.documentElement;
-        root.classList.add("js");
-        var saved = null;
-        try {
-          saved = localStorage.getItem("theme");
-        } catch (e) {}
-        var dark = saved
-          ? saved === "dark"
-          : matchMedia("(prefers-color-scheme: dark)").matches;
-        root.classList.toggle("dark", dark);
-      })();
-    </script>
+    <script src="/theme-init.js"></script>
 
     <!-- Primary SEO -->
     <title>
@@ -88,16 +75,15 @@
           href="#home"
           class="flex min-w-0 items-center gap-2 font-display text-base font-bold text-cream sm:gap-3 sm:text-xl"
         >
-          <div class="shrink-0 rounded-lg bg-cream/95 px-2 py-1 shadow-sm sm:px-2.5">
+          <div
+            class="shrink-0 rounded-lg bg-cream/95 px-2 py-1 shadow-sm sm:px-2.5"
+          >
             <img
               class="h-8 w-auto object-fill sm:h-11"
               width="44"
               height="44"
-              src="/src/assets/images/logo-96.webp"
-              srcset="
-                /src/assets/images/logo-96.webp   96w,
-                /src/assets/images/logo-192.webp 192w
-              "
+              src="Assets/logo1.png"
+              srcset="Assets/logo1.png 96w, Assets/logo1.png 192w"
               sizes="44px"
               alt="Meena Industries logo"
             />
@@ -937,14 +923,20 @@
                 >
                   Why use it
                 </h3>
-                <ul id="pm-advantages" class="pm-item mt-3 space-y-2 text-sm text-body"></ul>
+                <ul
+                  id="pm-advantages"
+                  class="pm-item mt-3 space-y-2 text-sm text-body"
+                ></ul>
 
                 <h3
                   class="pm-item mt-6 font-display text-base font-semibold text-heading"
                 >
                   Available pack sizes
                 </h3>
-                <ul id="pm-packs" class="pm-item mt-3 flex flex-wrap gap-2"></ul>
+                <ul
+                  id="pm-packs"
+                  class="pm-item mt-3 flex flex-wrap gap-2"
+                ></ul>
 
                 <div class="pm-item mt-8">
                   <a
