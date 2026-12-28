@@ -62,36 +62,7 @@ const BASE_PRODUCTS = [
     packs: ["1 L", "4 L", "10 L", "20 L"],
     coverage: { rate: 120, unit: "L" },
   },
-  {
-    id: "suncoat-flora",
-    brand: "Suncoat",
-    category: "emulsion",
-    name: "Suncoat Flora Exterior Emulsion",
-    blurb:
-      "A rich base-white exterior emulsion built for long-lasting exterior colour and finish.",
-    packs: ["1 L", "4 L", "10 L", "20 L"],
-    coverage: { rate: 110, unit: "L" },
-  },
-  {
-    id: "suncoat-wall-primer",
-    brand: "Suncoat",
-    category: "primer",
-    name: "Suncoat Exterior Wall Primer",
-    blurb:
-      "A water-base primer that preps exterior walls for even topcoat coverage.",
-    packs: ["1 L", "4 L", "10 L", "20 L"],
-    coverage: { rate: 140, unit: "L" },
-  },
-  {
-    id: "suncoat-cement-primer",
-    brand: "Suncoat",
-    category: "primer",
-    name: "Suncoat Cement Primer (Water Base)",
-    blurb:
-      "A water-base cement primer for interior walls, sealing surfaces before painting.",
-    packs: ["1 L", "4 L", "10 L", "20 L"],
-    coverage: { rate: 140, unit: "L" },
-  },
+
   {
     id: "suncoat-oil-primers",
     brand: "Suncoat",
@@ -99,8 +70,8 @@ const BASE_PRODUCTS = [
     name: "Suncoat Oil-Base Primers",
     blurb:
       "Red Oxide (I.Q.), Zinc Phosphate Yellow Chrome, Primer Grey, C.P.O.B., S.K.P.S. Grey & White, and Wood Primer in White and Pink.",
-    packs: ["1 kg", "2 kg", "4 kg", "20 kg"],
-    coverage: { rate: 90, unit: "kg" },
+    packs: ["200 ml", "500 ml", "1 L", "4 L"],
+    coverage: { rate: 90, unit: "L" },
   },
   {
     id: "sudarshan-putty-powder",
